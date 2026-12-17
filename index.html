@@ -1,577 +1,280 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Jiahang Liu | Academic Homepage</title>
-  <meta name="description" content="Jiahang Liu - Senior undergraduate student at HIT (Shenzhen). Embodied AI navigation and 3D visual reconstruction." />
-
-  <style>
-    :root{
-      --bg:#f6f8fc;
-      --bg-accent:#e9eefb;
-      --text:#1b2436;
-      --muted:#5d6880;
-      --border:#dde4f2;
-      --card:#ffffff;
-      --link:#184fb8;
-      --chip:#eef3ff;
-      --badge:#e9f8ef;
-      --badge-text:#1f7a3d;
-      --shadow: 0 10px 30px rgba(35, 58, 102, 0.08);
-      --radius: 18px;
-    }
-    *{ box-sizing:border-box; }
-    body{
-      margin:0;
-      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 10% 10%, var(--bg-accent) 0%, transparent 45%),
-        radial-gradient(circle at 90% 0%, #f7fbff 0%, transparent 40%),
-        var(--bg);
-      color: var(--text);
-      line-height:1.7;
-    }
-    a{ color: var(--link); text-decoration:none; }
-    a:hover{ text-decoration:underline; }
-
-    .container{
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 44px 20px 70px;
-    }
-
-    .layout{
-      display:grid;
-      grid-template-columns: 320px 1fr;
-      gap: 26px;
-      align-items:start;
-    }
-
-    .card{
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    /* Left column */
-    .sidebar{
-      position: sticky;
-      top: 18px;
-      padding: 18px;
-    }
-    .avatar{
-      width: 100%;
-      height: 260px;
-      border-radius: 14px;
-      border: none;
-      overflow:hidden;
-      background: #ffffff;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color: var(--muted);
-      font-size: 13px;
-      text-align:center;
-      padding: 0;
-    }
-    .avatar img{
-      width:100%;
-      height:100%;
-      object-fit: contain;
-      display:block;
-    }
-    .name{
-      margin: 14px 0 2px;
-      font-size: 26px;
-      letter-spacing: -0.02em;
-    }
-    .affil{
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .chips{
-      margin-top: 12px;
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-    }
-    .chip{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      background: var(--chip);
-      border-radius: 999px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .links{
-      margin-top: 14px;
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-    }
-    .btn{
-      display:inline-block;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-weight: 650;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .btn:hover{ text-decoration:none; transform: translateY(-1px); }
-    .btn:active{ transform: translateY(0); }
-
-    .mini{
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* Right column */
-    main{ padding: 6px 0; }
-
-    section{ margin-bottom: 22px; }
-    .section-card{ padding: 18px; }
-    h2{
-      margin: 0 0 10px;
-      font-size: 14px;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    p{ margin: 10px 0 0; }
-
-    /* Publications */
-    .pub{
-      display:grid;
-      grid-template-columns: 280px 1fr;
-      gap: 16px;
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-    }
-    .pub:first-of-type{ border-top: none; padding-top: 6px; }
-    .thumb{
-      width: 280px;
-      height: 170px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      overflow:hidden;
-      background: #ffffff;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color: var(--muted);
-      font-size: 12px;
-      text-align:center;
-      padding: 0;
-    }
-    .thumb img{
-      width:100%;
-      height:100%;
-      object-fit: contain;
-      display:block;
-    }
-    .pub-title{
-      margin: 0 0 6px;
-      font-size: 16px;
-      line-height: 1.35;
-    }
-    .pub-head{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--badge);
-      color: var(--badge-text);
-      border: 1px solid #cdeed7;
-      font-size: 12px;
-      font-weight: 650;
-      white-space: nowrap;
-    }
-    .authors{
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-    .pub-links{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      align-items:center;
-      margin-top: 8px;
-      font-size: 13.5px;
-    }
-    .pub-links a{
-      display:inline-flex;
-      gap:8px;
-      align-items:center;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--chip);
-      text-decoration:none;
-      color: var(--text);
-    }
-    .pub-links a:hover{ text-decoration:none; transform: translateY(-1px); }
-    .note{
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .tba{
-      margin-top: 8px;
-      display:inline-flex;
-      align-items:center;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px dashed var(--border);
-      background: #fafbfd;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-    code{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: 0.95em;
-    }
-
-    footer{
-      margin-top: 24px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-    }
-
-    @media (max-width: 920px){
-      .layout{ grid-template-columns: 1fr; }
-      .sidebar{ position: relative; top:auto; }
-    }
-    @media (max-width: 720px){
-      .pub{ grid-template-columns: 1fr; }
-      .thumb{ width:100%; height: 220px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jiahang Liu 刘佳航 | Peking University</title>
+  <meta name="description" content="Jiahang Liu (刘佳航), PhD student at Peking University’s EPIC Lab. I study how embodied models can generalize across tasks and environments, from visual tracking to mobile manipulation.">
+  <link rel="canonical" href="https://2003jiahang.github.io/">
+  <meta property="og:title" content="Jiahang Liu 刘佳航 | Peking University">
+  <meta property="og:description" content="My research spans visual tracking, obstacle avoidance, generalist navigation and mobile manipulation. I explore how the generalization abilities of vision-language models can transfer to robot actions.">
+  <meta property="og:image" content="https://2003jiahang.github.io/assets/profile.webp">
+  <meta property="og:type" content="profile">
+  <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-  <div class="container">
-    <div class="layout">
-
-      <!-- LEFT: profile -->
-      <aside class="card sidebar">
-        <div class="avatar"><img src="assets/profile.JPG" alt="Jiahang Liu"></div>
-
-        <h1 class="name">Jiahang Liu</h1>
-        <p class="affil">Senior Undergraduate · Computer Science and Technology</p>
-        <p class="affil">Harbin Institute of Technology (Shenzhen)</p>
-
-        <div class="chips">
-          <span class="chip">Embodied AI Navigation</span>
-          <span class="chip">3D Visual Reconstruction</span>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="i-scholar" viewBox="0 0 24 24"><path d="m1.5 8 10.5-5 10.5 5-10.5 5zM5 10v6q7 6 14 0v-6M22.5 8v7"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.26 3.4.96.1-.75.4-1.26.74-1.55-2.59-.3-5.31-1.3-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.1 0 0 .98-.32 3.2 1.19a11.11 11.11 0 0 1 5.82 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.62.24 2.81.12 3.1.75.82 1.2 1.86 1.2 3.13 0 4.46-2.73 5.45-5.32 5.74.42.36.79 1.07.79 2.17v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .6Z"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6M9 16h6"/></symbol>
+<symbol id="i-project" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1M9 6.5h.1"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8 13 6 22l6-3 6 3-2-9"/></symbol>
+</svg>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Jiahang Liu">
+      <svg viewBox="0 0 36 38" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 2 33 10.5V27.5L18 36 3 27.5V10.5Z" fill="#f9e9eb"/>
+        <path d="m3 10.5 15 8.6 15-8.6M18 19v17M10.5 6.2l15 8.7v8.4L33 27.5M10.5 14.8v8.5L3 27.5"/>
+        <circle cx="18" cy="19" r="3" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>Jiahang Liu</span>
+    </a>
+    <nav>
+      <a href="#about"><span class="en" lang="en">About</span><span class="zh" lang="zh-CN">关于我</span></a>
+      <a href="#publications"><span class="en" lang="en">Publications</span><span class="zh" lang="zh-CN">论文</span></a>
+      <button id="language" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="about" aria-labelledby="name">
+      <h1 id="name">Jiahang Liu <span class="chinese" lang="zh-CN">刘佳航</span></h1>
+      <div class="portrait">
+        <svg viewBox="0 0 320 340" aria-hidden="true" fill="none">
+          <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d4c6c6"/></pattern></defs>
+          <path d="M0 215h110v125H0zM194 0h126v114H194z" fill="url(#dots)"/>
+          <path d="M14 243v47q0 12 12 12h37m182-264V27q0-12 12-12h18q12 0 12 12v47" stroke="#aa5367" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <path d="m14 230 7 19-7-4-7 4z" fill="#982944"/>
+          <circle cx="287" cy="74" r="8" fill="#fdfcf9" stroke="#982944" stroke-width="1.6"/>
+          <circle cx="287" cy="74" r="4" fill="#982944"/>
+        </svg>
+        <img src="assets/profile.webp" width="464" height="526" alt="Jiahang Liu 刘佳航" fetchpriority="high">
+      </div>
+      <div class="bio">
+        <div class="en" lang="en">
+          <p>I’m a PhD student at <a href="https://www.pku.edu.cn/">Peking University</a>’s <a href="https://cfcs.pku.edu.cn/english/">Center on Frontiers of Computing Studies</a>, advised by <a href="https://hughw19.github.io/">Prof. He&nbsp;Wang</a> in the <a href="https://pku-epic.github.io/">EPIC Lab</a>. Before joining PKU in 2026, I earned my bachelor’s in Computer Science and Technology at Harbin Institute of Technology, Shenzhen.</p>
+          <p>My goal is to build <strong>embodied models that generalize across tasks and environments</strong>. I first worked on visual tracking (<a href="#trackvla">TrackVLA</a>), then on obstacle avoidance in tight spaces (<a href="#mmnav">MM-Nav</a>). With <a href="#navfom">NavFoM</a> and <a href="#spannav">SPAN-Nav</a>, we explored how a single model can handle different navigation tasks. In <a href="#nav2manip">Nav2Manip</a>, we brought navigation and manipulation together in one policy that guides a robot across rooms to grasp an object.</p>
+          <p>We use <strong>simulation</strong> throughout this work. We built the <a href="#navgsim">NavGSim</a> simulator and developed benchmarks for visual tracking (EVT-Bench) and mobile manipulation (Nav2Manip-Bench).</p>
+          <p>Next, I want to understand how to transfer the <strong>generalization capabilities of vision-language models (VLMs)</strong> to robot actions, so robots can carry out new tasks in unfamiliar environments.</p>
         </div>
-
-        <div class="links">
-          <a class="btn" href="mailto:liu030526@gmail.com">Email</a>
-          <a class="btn" href="https://github.com/2003jiahang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="zh" lang="zh-CN">
+          <p>我是刘佳航，<a href="https://cfcs.pku.edu.cn/people/graduate_students/index.htm">北京大学前沿计算研究中心</a> 2026 级博士生，在 <a href="https://pku-epic.github.io/">EPIC 实验室</a>师从<a href="https://hughw19.github.io/">王鹤教授</a>。本科毕业于哈尔滨工业大学（深圳）计算机科学与技术专业。</p>
+          <p>我的目标是构建<strong>能跨任务、跨环境泛化的具身模型</strong>。我最初研究如何让机器人持续跟踪指定目标（<a href="#trackvla">TrackVLA</a>），随后探索如何在狭窄空间中避障（<a href="#mmnav">MM-Nav</a>）。从这些单项能力出发，我们在 <a href="#navfom">NavFoM</a> 和 <a href="#spannav">SPAN-Nav</a> 中探索如何用一个模型完成多种导航任务。到了 <a href="#nav2manip">Nav2Manip</a>，我们进一步把导航和操作统一到同一个策略中，让机器人跨越多个房间，找到并抓取指定物体。</p>
+          <p><strong>仿真</strong>贯穿了这些工作。我们搭建了 <a href="#navgsim">NavGSim</a> 仿真平台，也分别为视觉跟踪和移动操作构建了评测基准 EVT-Bench 和 Nav2Manip-Bench。</p>
+          <p>接下来，我想探索如何把<strong>视觉语言模型（VLM）已有的泛化能力</strong>迁移到机器人的行动决策中，让机器人在陌生环境中也能完成未见过的任务。</p>
         </div>
-
-        <div class="mini">
-          <div><strong>Bio</strong></div>
-          <div style="margin-top:6px;">
-            I focus on building more general embodied intelligence.
+      </div>
+      <div class="contact" id="contact">
+        <a href="mailto:liu030526@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span class="email-address">liu030526@gmail.com</span><span class="email-label"><span class="en" lang="en">Email</span><span class="zh" lang="zh-CN">邮箱</span></span></a>
+        <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=q1vdOuMAAAAJ"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>
+        <a href="https://github.com/2003jiahang"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </div>
+    </section>
+    <section id="publications" aria-labelledby="pub-heading">
+      <h2 id="pub-heading"><span class="en" lang="en">Publications</span><span class="zh" lang="zh-CN">研究论文</span></h2>
+    <article id="nav2manip" aria-labelledby="nav2manip-title">
+      <a class="figure" href="assets/nav2manip.webp" aria-label="Enlarge figure — Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model">
+        <img src="assets/nav2manip.webp" alt="Nav2Manip navigates through rooms and grasps objects in simulation and on a real robot." width="1480" height="742" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">arXiv 2026</div>
+        <h3 id="nav2manip-title"><a href="https://pku-epic.github.io/Nav2Manip-Web/">Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model</a></h3>
+        <p class="authors" lang="en"><strong>Jiahang Liu</strong>*, Tianyu Xu*, Wenbo Cui*, Renshuo Chi*, Zhiyong Wang, Lu Yue, Minghan Li, Jiawei Chen, Ruochen Xu†, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">A robot follows instructions to cross rooms and grasp the requested object using a single policy trained entirely in simulation.</span><span class="zh" lang="zh-CN">只用仿真数据训练一个策略，让真实机器人按指令穿过多个房间，找到并抓取指定物体。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2612.20732"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://pku-epic.github.io/Nav2Manip-Web/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="spannav" aria-labelledby="spannav-title">
+      <a class="figure" href="assets/spannav.webp" aria-label="Enlarge figure — SPAN-Nav: Generalized Spatial Awareness for Embodied Navigation">
+        <img src="assets/spannav.webp" alt="SPAN-Nav overview" width="1480" height="778" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">CoRL 2026</div>
+        <h3 id="spannav-title"><a href="https://pku-epic.github.io/SPAN-Nav-Web/">SPAN-Nav: Generalized Spatial Awareness for Embodied Navigation</a></h3>
+        <p class="authors" lang="en"><strong>Jiahang Liu</strong>*, Tianyu Xu*, Jiawei Chen*, Lu Yue*, Jiazhao Zhang*, Zhiyong Wang*, Minghan Li, Qisheng Zhao, Anqi Li, Qi Su, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">A single spatial token encodes which parts of a scene a robot can move through, indoors and outdoors.</span><span class="zh" lang="zh-CN">将场景中可通行的空间信息压缩到一个 token 中，帮助机器人在室内外规划路径。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2603.09163"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://pku-epic.github.io/SPAN-Nav-Web/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="trackvla++" aria-labelledby="trackvla++-title">
+      <a class="figure" href="assets/trackvla++.webp" aria-label="Enlarge figure — TrackVLA++: Unleashing Reasoning and Memory Capabilities in VLA Models for Embodied Visual Tracking">
+        <img src="assets/trackvla++.webp" alt="TrackVLA++ overview" width="820" height="307" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">ICRA 2026</div>
+        <h3 id="trackvla++-title"><a href="https://pku-epic.github.io/TrackVLA-plus-plus-Web/">TrackVLA++: Unleashing Reasoning and Memory Capabilities in VLA Models for Embodied Visual Tracking</a></h3>
+        <p class="authors" lang="en"><strong>Jiahang Liu</strong>*, Yunpeng Qi*, Jiazhao Zhang*, Minghan Li, Shaoan Wang, Kui Wu, Hanjing Ye, Hong Zhang, Zhibo Chen, Fangwei Zhong, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">The robot remembers what its target looks like and reasons about where to look when the target disappears into a crowd.</span><span class="zh" lang="zh-CN">机器人记住目标的外观，并在目标被人群遮挡后推断该去哪里寻找。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2510.07134"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://pku-epic.github.io/TrackVLA-plus-plus-Web/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="navgsim" aria-labelledby="navgsim-title">
+      <a class="figure" href="assets/navgsim.webp" aria-label="Enlarge figure — NavGSim: High-Fidelity Gaussian Splatting Simulator for Large-Scale Navigation">
+        <img src="assets/navgsim.webp" alt="NavGSim overview" width="975" height="339" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">ICRA 2026</div>
+        <h3 id="navgsim-title"><a href="https://arxiv.org/pdf/2603.15186">NavGSim: High-Fidelity Gaussian Splatting Simulator for Large-Scale Navigation</a></h3>
+        <p class="authors" lang="en"><strong>Jiahang Liu</strong>*, Yuanxing Duan*, Jiazhao Zhang*, Minghan Li, Shaoan Wang, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">NavGSim combines Gaussian splatting with physics simulation so robots can practice navigation in reconstructions of real spaces.</span><span class="zh" lang="zh-CN">将高斯泼溅渲染与物理仿真结合，让机器人在重建的真实场景中学习导航。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2603.15186"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://github.com/2003jiahang/NavGSim"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="en" lang="en">Code</span><span class="zh" lang="zh-CN">代码</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="sizegs" aria-labelledby="sizegs-title">
+      <a class="figure" href="assets/sizegs.webp" aria-label="Enlarge figure — SizeGS: Size-aware Compression of 3D Gaussian Splatting via Mixed Integer Programming">
+        <img src="assets/sizegs.webp" alt="SizeGS overview" width="1480" height="977" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">ACM MM 2025<span class="award"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><span class="en" lang="en">Best Paper Candidate</span><span class="zh" lang="zh-CN">最佳论文候选</span></span></div>
+        <h3 id="sizegs-title"><a href="https://shuzhaoxie.github.io/sizegs/">SizeGS: Size-aware Compression of 3D Gaussian Splatting via Mixed Integer Programming</a></h3>
+        <p class="authors" lang="en">Shuzhao Xie*, <strong>Jiahang Liu</strong>*, Weixiang Zhang, Shijia Ge, Sicheng Pan, Chen Tang, Yunpeng Bai, Cong Zhang, Xiaoyi Fan, Zhi Wang†</p>
+        <p class="summary"><span class="en" lang="en">SizeGS uses mixed integer programming to fit a 3D Gaussian scene into a given storage budget.</span><span class="zh" lang="zh-CN">用混合整数规划为三维高斯场景选择压缩参数，让模型满足指定的存储预算。</span></p>
+        <div class="resources">
+        <a href="https://shuzhaoxie.github.io/data/25-mm-sizegs.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://shuzhaoxie.github.io/sizegs/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        <a href="https://github.com/mmlab-sigs/sizegs"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="en" lang="en">Code</span><span class="zh" lang="zh-CN">代码</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="mmnav" aria-labelledby="mmnav-title">
+      <a class="figure" href="assets/mmnav.webp" aria-label="Enlarge figure — MM-Nav: Multi-View VLA Model for Robust Visual Navigation via Multi-Expert Learning">
+        <img src="assets/mmnav.webp" alt="MM-Nav overview" width="1480" height="795" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">ECCV 2026</div>
+        <h3 id="mmnav-title"><a href="https://pku-epic.github.io/MM-Nav-Web/">MM-Nav: Multi-View VLA Model for Robust Visual Navigation via Multi-Expert Learning</a></h3>
+        <p class="authors" lang="en">Tianyu Xu*, Jiawei Chen*, Jiazhao Zhang*, Wenyao Zhang, Zekun Qi, Minghan Li, <strong>Jiahang Liu</strong>, Lu Yue, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">A robot learns from three expert policies to reach a goal, squeeze through narrow gaps and avoid obstacles using a 360° view.</span><span class="zh" lang="zh-CN">机器人通过环视相机观察周围环境，向三个专家策略学习如何到达目标、穿过窄缝和避开障碍。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2510.03142"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://pku-epic.github.io/MM-Nav-Web/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="navfom" aria-labelledby="navfom-title">
+      <a class="figure" href="assets/navfom.webp" aria-label="Enlarge figure — Embodied Navigation Foundation Model">
+        <img src="assets/navfom.webp" alt="Embodied Navigation Foundation Model overview" width="982" height="484" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">ICLR 2026</div>
+        <h3 id="navfom-title"><a href="https://pku-epic.github.io/NavFoM-Web/">Embodied Navigation Foundation Model</a></h3>
+        <p class="authors" lang="en">Jiazhao Zhang*, Anqi Li*, Yunpeng Qi*, Minghan Li*, <strong>Jiahang Liu</strong>, Shaoan Wang, Haoran Liu, Gengze Zhou, Yuze Wu, Xingxing Li, Yuxin Fan, Wenjun Li, Zhibo Chen, Fei Gao, Qi Wu, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">NavFoM shares one navigation model across wheeled robots, quadrupeds, drones and cars.</span><span class="zh" lang="zh-CN">NavFoM 让轮式机器人、四足机器人、无人机和汽车共用一个导航模型。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2509.12129"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://pku-epic.github.io/NavFoM-Web/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="trackvla" aria-labelledby="trackvla-title">
+      <a class="figure" href="assets/trackvla.webp" aria-label="Enlarge figure — TrackVLA: Embodied Visual Tracking in the Wild">
+        <img src="assets/trackvla.webp" alt="TrackVLA overview" width="1480" height="746" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">CoRL 2025</div>
+        <h3 id="trackvla-title"><a href="https://pku-epic.github.io/TrackVLA-web/">TrackVLA: Embodied Visual Tracking in the Wild</a></h3>
+        <p class="authors" lang="en">Shaoan Wang*, Jiazhao Zhang*, Minghan Li, <strong>Jiahang Liu</strong>, Anqi Li, Kui Wu, Fangwei Zhong, Junzhi Yu, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">A single vision-language-action model identifies the target from a description and guides the robot as it follows.</span><span class="zh" lang="zh-CN">用同一个视觉语言动作模型识别文字描述中的目标，并引导机器人持续跟随。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2505.23189"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://pku-epic.github.io/TrackVLA-web/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        <a href="https://github.com/wsakobe/TrackVLA"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="en" lang="en">Code</span><span class="zh" lang="zh-CN">代码</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="nav4manip" aria-labelledby="nav4manip-title">
+      <a class="figure" href="assets/nav4manip.webp" aria-label="Enlarge figure — Nav4Manip: From Navigation to Dexterous Mobile Manipulation through Co-Evolution">
+        <img src="assets/nav4manip.webp" alt="Nav4Manip uses feedback from the manipulation policy to improve navigation." width="1480" height="514" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">arXiv 2026</div>
+        <h3 id="nav4manip-title"><a href="https://nav4manip-web.github.io/">Nav4Manip: From Navigation to Dexterous Mobile Manipulation through Co-Evolution</a></h3>
+        <p class="authors" lang="en">Yusen Feng*, Zixi Kang*, Zhijun Yin*, Changxiao Liu, Tianhong Gao, Jiazhao Zhang, <strong>Jiahang Liu</strong>, Libin Liu†, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">Feedback from manipulation attempts teaches the robot where to stop and which way to face so it can reach and use objects.</span><span class="zh" lang="zh-CN">机器人根据操作是否成功来调整导航策略，学习在靠近目标时选择合适的停靠位置和朝向。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2611.34655"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://nav4manip-web.github.io/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        </div>
+      </div>
+    </article>
+    <article id="alldaynav" aria-labelledby="alldaynav-title">
+      <a class="figure" href="assets/alldaynav.webp" aria-label="Enlarge figure — AllDayNav: Lifelong Navigation via Real-World Reinforcement Learning">
+        <img src="assets/alldaynav.webp" alt="AllDayNav overview" width="1480" height="585" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+      </a>
+      <div>
+        <div class="venue">arXiv 2026</div>
+        <h3 id="alldaynav-title"><a href="https://bagh2178.github.io/AllDayNav/">AllDayNav: Lifelong Navigation via Real-World Reinforcement Learning</a></h3>
+        <p class="authors" lang="en">Hang Yin*, Yinan Liang*, Jiazhao Zhang*, <strong>Jiahang Liu</strong>, Minghan Li, Zhizheng Zhang†, He Wang†</p>
+        <p class="summary"><span class="en" lang="en">A robot uses memories of past trips to set its own navigation tasks and improve with each new run.</span><span class="zh" lang="zh-CN">机器人根据过去的行走经历为自己设定新的导航任务，在真实环境中持续学习。</span></p>
+        <div class="resources">
+        <a href="https://arxiv.org/pdf/2606.10927"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        <a href="https://bagh2178.github.io/AllDayNav/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+        </div>
+      </div>
+    </article>
+      <p class="note"><span class="en" lang="en">* Co-first authors &nbsp; · &nbsp; † Corresponding authors or co-advisors</span><span class="zh" lang="zh-CN">* 共同第一作者 &nbsp; · &nbsp; † 通讯作者或共同指导</span></p>
+    </section>
+    <section id="other-work" aria-labelledby="other-heading">
+      <h2 id="other-heading"><span class="en" lang="en">Technical Reports &amp; Extended Abstracts</span><span class="zh" lang="zh-CN">技术报告与扩展摘要</span></h2>
+      <article class="other-entry" id="galbot-astra" aria-labelledby="galbot-astra-title">
+        <a class="figure" href="assets/galbot-astra.webp" aria-label="Enlarge figure — Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies">
+          <img src="assets/galbot-astra.webp" alt="Figure 1. Control modes, command interfaces and low-level controllers for six embodied tasks." width="1716" height="832" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+        </a>
+        <div>
+          <div class="venue"><span class="en" lang="en">Technical report · 2026</span><span class="zh" lang="zh-CN">技术报告 · 2026</span></div>
+          <h3 id="galbot-astra-title"><a href="https://arxiv.org/abs/2609.38537">Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies</a></h3>
+          <p class="authors">Galbot Team</p>
+          <p class="summary"><span class="en" lang="en">We evaluated GPT-6 Astra across six domains of robot control. I contributed to the navigation experiments and helped organize the report.</span><span class="zh" lang="zh-CN">我们在六类机器人任务上评测了 GPT-6 Astra。我参与了导航实验和报告的组织工作。</span></p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2609.38537"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+            <a href="https://galaxygeneralrobotics.github.io/astra-policy/"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Project</span><span class="zh" lang="zh-CN">项目主页</span></a>
+            <a href="https://arxiv.org/pdf/2609.38537#page=20"><span class="en" lang="en">Contributions</span><span class="zh" lang="zh-CN">贡献说明</span></a>
           </div>
         </div>
-      </aside>
-
-      <!-- RIGHT: content -->
-      <main>
-
-        <section class="card section-card" id="about">
-          <h2>About</h2>
-          <p style="margin-top:0;">
-            I am a senior undergraduate student majoring in Computer Science and Technology at Harbin Institute of Technology (Shenzhen).
-            My research interests lie in embodied AI—especially navigation—and 3D visual reconstruction.
-          </p>
-        </section>
-
-        <section class="card section-card" id="publications">
-          <h2>Publications</h2>
-
-          <!-- TrackVLA++ -->
-          <div class="pub">
-            <div class="thumb">
-              <img src="assets/trackvla++.png" alt="TrackVLA++ teaser">
-            </div>
-
-            <div>
-              <div class="pub-head">
-                <div class="pub-title">
-                  <strong>TrackVLA++: Unleashing Reasoning and Memory Capabilities in VLA Models for Embodied Visual Tracking</strong>
-                </div>
-                <span class="badge">ICRA 2026 Accepted</span>
-              </div>
-
-              <div class="authors">
-                <strong>Jiahang Liu</strong>*,
-                Yunpeng Qi*,
-                Jiazhao Zhang*,
-                Minghan Li,
-                Shaoan Wang,
-                Kui Wu,
-                Hanjing Ye,
-                Hong Zhang,
-                Zhibo Chen,
-                Fangwei Zhong,
-                Zhizheng Zhang†,
-                He Wang†
-              </div>
-
-              <div class="pub-links">
-                <a href="https://pku-epic.github.io/TrackVLA-plus-plus-Web/" target="_blank" rel="noopener noreferrer">Project Page</a>
-                <a href="https://arxiv.org/pdf/2510.07134" target="_blank" rel="noopener noreferrer">Paper</a>
-              </div>
-
-              <div class="note">
-                * Equal contribution. † Corresponding author.
-              </div>
-            </div>
+      </article>
+      <article class="other-entry" id="grc2026" aria-labelledby="grc2026-title">
+        <a class="figure" href="assets/grc2026.webp" aria-label="Enlarge figure — Applications and Functional Extensions of Vision–Language–Navigation Models in Indoor Environments">
+          <img src="assets/grc2026.webp" alt="Map and robot camera view during an indoor navigation task in simulation." width="1436" height="890" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+        </a>
+        <div>
+          <div class="venue"><span class="en" lang="en">GRC 2026 · Extended abstract</span><span class="zh" lang="zh-CN">GRC 2026 · 扩展摘要</span></div>
+          <h3 id="grc2026-title"><a href="https://drive.google.com/file/d/1JwE7HY0d_nFa21jQMO8Dsev28fzu5ehG/view?usp=drivesdk">Applications and Functional Extensions of Vision–Language–Navigation Models in Indoor Environments</a></h3>
+          <p class="authors" lang="en">Donglin Chen, Jiazhao Zhang, <strong>Jiahang Liu</strong>, Shiqun Qiguan, Shang-Ching Liu, He Wang, Jianwei Zhang</p>
+          <p class="summary"><span class="en" lang="en">We tested how a robot can follow indoor navigation instructions, count objects and search for a target in simulation.</span><span class="zh" lang="zh-CN">我们在室内仿真环境中测试了机器人按指令导航、清点物体和寻找目标的能力。</span></p>
+          <div class="resources">
+            <a href="https://drive.google.com/file/d/1JwE7HY0d_nFa21jQMO8Dsev28fzu5ehG/view?usp=drivesdk"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="en" lang="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+            <a href="https://ras.papercept.net/conferences/conferences/GRC26/program/GRC26_ContentListWeb_2.html#thuma_54"><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg><span class="en" lang="en">Program</span><span class="zh" lang="zh-CN">会议日程</span></a>
           </div>
-
-          <!-- NavGSim -->
-          <div class="pub">
-            <div class="thumb">
-              <img src="assets/navgsim.png" alt="NavGSim teaser">
-            </div>
-
-            <div>
-              <div class="pub-head">
-                <div class="pub-title">
-                  <strong>NavGSim: High-Fidelity Gaussian Splatting Simulator for Large-Scale Navigation</strong>
-                </div>
-                <span class="badge">ICRA 2026 Accepted</span>
-              </div>
-
-              <div class="authors">
-                <strong>Jiahang Liu</strong>*,
-                Yuanxing Duan*,
-                Jiazhao Zhang*,
-                Minghan Li,
-                Shaoan Wang,
-                Zhizheng Zhang†,
-                He Wang†
-              </div>
-
-              <div class="pub-links">
-                <a href="https://arxiv.org/pdf/2603.15186" target="_blank" rel="noopener noreferrer">Paper</a>
-                <a href="https://github.com/2003jiahang/NavGSim" target="_blank" rel="noopener noreferrer">Code</a>
-              </div>
-
-              <div class="note">
-                * Equal contribution. † Corresponding author.
-              </div>
-            </div>
-          </div>
-
-          <!-- SizeGS -->
-          <div class="pub">
-            <div class="thumb">
-              <img src="assets/sizegs.png" alt="SizeGS teaser">
-            </div>
-
-            <div>
-              <div class="pub-head">
-                <div class="pub-title">
-                  <strong>SizeGS: Size-aware Compression of 3D Gaussian Splatting via Mixed Integer Programming</strong>
-                </div>
-                <span class="badge">ACM MM 2025 Best Paper Candidate</span>
-              </div>
-
-              <div class="authors">
-                Shuzhao Xie*,
-                <strong>Jiahang Liu</strong>*,
-                Weixiang Zhang,
-                Shijia Ge,
-                Sicheng Pan,
-                Chen Tang,
-                Yunpeng Bai,
-                Cong Zhang,
-                Xiaoyi Fan,
-                Zhi Wang†
-              </div>
-
-              <div class="pub-links">
-                <a href="https://shuzhaoxie.github.io/sizegs/" target="_blank" rel="noopener noreferrer">Project Page</a>
-                <a href="https://shuzhaoxie.github.io/data/25-mm-sizegs.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
-                <a href="https://github.com/mmlab-sigs/sizegs" target="_blank" rel="noopener noreferrer">Code</a>
-              </div>
-
-              <div class="note">
-                * Equal contribution. † Corresponding author.
-              </div>
-            </div>
-          </div>
-
-          <!-- TrackVLA -->
-          <div class="pub">
-            <div class="thumb">
-              <img src="assets/trackvla.png" alt="TrackVLA teaser">
-            </div>
-
-            <div>
-              <div class="pub-head">
-                <div class="pub-title">
-                  <strong>TrackVLA: Embodied Visual Tracking in the Wild</strong>
-                </div>
-                <span class="badge">CoRL 2025</span>
-              </div>
-
-              <div class="authors">
-                Shaoan Wang*,
-                Jiazhao Zhang*,
-                Minghan Li,
-                <strong>Jiahang Liu</strong>,
-                Anqi Li,
-                Kui Wu,
-                Fangwei Zhong,
-                Junzhi Yu,
-                Zhizheng Zhang†,
-                He Wang†
-              </div>
-
-              <div class="pub-links">
-                <a href="https://pku-epic.github.io/TrackVLA-web/" target="_blank" rel="noopener noreferrer">Project Page</a>
-                <a href="https://arxiv.org/pdf/2505.23189" target="_blank" rel="noopener noreferrer">Paper</a>
-                <a href="https://github.com/wsakobe/TrackVLA" target="_blank" rel="noopener noreferrer">Code</a>
-              </div>
-
-              <div class="note">
-                * Equal contribution. † Equal advising.
-              </div>
-            </div>
-          </div>
-
-          <!-- NavFoM -->
-          <div class="pub">
-            <div class="thumb">
-              <img src="assets/navfom.png" alt="NavFoM teaser">
-            </div>
-
-            <div>
-              <div class="pub-head">
-                <div class="pub-title">
-                  <strong>Embodied Navigation Foundation Model</strong>
-                </div>
-                <span class="badge">ICLR 2026</span>
-              </div>
-
-              <div class="authors">
-                Jiazhao Zhang*,
-                Anqi Li*,
-                Yunpeng Qi*,
-                Minghan Li*,
-                <strong>Jiahang Liu</strong>,
-                Shaoan Wang,
-                Haoran Liu,
-                Gengze Zhou,
-                Yuze Wu,
-                Xingxing Li,
-                Yuxin Fan,
-                Wenjun Li,
-                Zhibo Chen,
-                Fei Gao,
-                Qi Wu,
-                Zhizheng Zhang†,
-                He Wang†
-              </div>
-
-              <div class="pub-links">
-                <a href="https://pku-epic.github.io/NavFoM-Web/" target="_blank" rel="noopener noreferrer">Project Page</a>
-                <a href="https://arxiv.org/pdf/2509.12129" target="_blank" rel="noopener noreferrer">Paper</a>
-              </div>
-
-              <div class="note">
-                * Joint first author. † Equal advising.
-              </div>
-            </div>
-          </div>
-
-          <!-- SPAN-Nav -->
-          <div class="pub">
-            <div class="thumb">
-              <img src="assets/spannav.png" alt="SPAN-Nav teaser">
-            </div>
-
-            <div>
-              <div class="pub-head">
-                <div class="pub-title">
-                  <strong>SPAN-Nav: Generalized Spatial Awareness for Versatile Vision-Language Navigation</strong>
-                </div>
-                <span class="badge">Preprint</span>
-              </div>
-
-              <div class="authors">
-                <strong>Jiahang Liu*</strong>,
-                Tianyu Xu*,
-                Jiawei Chen*,
-                Lu Yue*,
-                Jiazhao Zhang*,
-                Zhiyong Wang*,
-                Minghan Li,
-                Qisheng Zhao,
-                Anqi Li,
-                Qi Su,
-                Zhizheng Zhang,
-                He Wang
-              </div>
-
-              <div class="pub-links">
-                <a href="https://pku-epic.github.io/SPAN-Nav-Web/" target="_blank" rel="noopener noreferrer">Project Page</a>
-                <a href="https://arxiv.org/pdf/2603.09163" target="_blank" rel="noopener noreferrer">Paper</a>
-              </div>
-            </div>
-          </div>
-
-        </section>
-
-        <section class="card section-card" id="contact">
-          <h2>Contact</h2>
-          <p style="margin-top:0;">
-            Email: <a href="mailto:liu030526@gmail.com">liu030526@gmail.com</a><br/>
-            GitHub: <a href="https://github.com/2003jiahang" target="_blank" rel="noopener noreferrer">https://github.com/2003jiahang</a>
-          </p>
-        </section>
-
-        <footer>
-          <div>© <span id="y"></span> Jiahang Liu</div>
-          <div>Built with GitHub Pages</div>
-        </footer>
-      </main>
-
-    </div>
-  </div>
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 Jiahang Liu &nbsp; · &nbsp; <span class="en" lang="en">Updated Dec 2026</span><span class="zh" lang="zh-CN">2026 年 12 月更新</span></span>
+    <a href="#top"><span class="en" lang="en">Back to top</span><span class="zh" lang="zh-CN">返回顶部</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+  </footer>
+</div>
+<dialog aria-labelledby="fig-title">
+  <form method="dialog"><strong id="fig-title"></strong><button aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  <img alt="">
+</dialog>
+<script src="main.js"></script>
 </body>
 </html>
